@@ -6,7 +6,7 @@ import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import TanStackProvider from "@/components/TanStackProvider/TanStackProvider";
 import AntdRegistry from "@/components/AntdRegistry/AntdRegistry";
-const baseUrl = process.env.BASE_URL;
+import { BASE_URL } from "@/constants";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Note Hub",
     description: "App for making and updating notes",
-    url: baseUrl,
+    url: BASE_URL,
     images: [
       {
         url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",

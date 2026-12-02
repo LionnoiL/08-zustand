@@ -6,7 +6,7 @@ import {
 } from "@tanstack/react-query";
 import NoteDetailsClient from "./NoteDetails.client";
 import { Metadata } from "next";
-const baseUrl = process.env.BASE_URL;
+import { BASE_URL } from "@/constants";
 
 interface NotePageProps {
   params: Promise<{ id: string }>;
@@ -30,7 +30,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `${baseUrl}notes/${id}`,
+      url: `${BASE_URL}notes/${id}`,
       images: [
         {
           url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",

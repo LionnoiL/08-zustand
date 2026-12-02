@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import NoteForm from "@/components/NoteForm/NoteForm";
 import css from "./CreateNote.module.css";
-const baseUrl = process.env.BASE_URL;
+import { BASE_URL } from "@/constants";
 
 export const metadata: Metadata = {
   title: "Create note | NoteHub",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Create note | NoteHub",
     description: "Create a new note in NoteHub",
-    url: `${baseUrl}notes/action/create`,
+    url: `${BASE_URL}notes/action/create`,
     images: [
       {
         url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
