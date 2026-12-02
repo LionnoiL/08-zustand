@@ -1,6 +1,6 @@
 import Link from "next/link";
 import css from "./SidebarNotes.module.css";
-import { fetchTags } from "@/lib/api/notes";
+import { fetchTags } from "@/lib/api";
 
 export default async function SidebarNotes() {
   const tags = await fetchTags();

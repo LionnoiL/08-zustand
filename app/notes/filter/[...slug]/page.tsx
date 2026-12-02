@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
-import { fetchNotes } from "@/lib/api/notes";
+import { fetchNotes } from "@/lib/api";
 import NotesClient from "./Notes.client";
 import { QUERY_KEY_NOTES } from "@/constants";
 import {
