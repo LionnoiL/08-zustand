@@ -1,4 +1,4 @@
-import { getNoteById } from "@/lib/api";
+import { fetchNoteById } from "@/lib/api/notes";
 import {
   dehydrate,
   HydrationBoundary,
@@ -16,7 +16,7 @@ export async function generateMetadata({
   params,
 }: NotePageProps): Promise<Metadata> {
   const { id } = await params;
-  const note = await getNoteById(id);
+  const note = await fetchNoteById(id);
   const title = `Note: ${note.title}`;
   const content = note.content.trim();
   const description = content
@@ -49,7 +49,7 @@ const NoteDetails = async ({ params }: NotePageProps) => {
 
   await queryClient.prefetchQuery({
     queryKey: ["note", id],
-    queryFn: () => getNoteById(id),
+    queryFn: () => fetchNoteById(id),
   });
 
   const dehydratedState = dehydrate(queryClient);

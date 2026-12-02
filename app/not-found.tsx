@@ -14,11 +14,11 @@ export default function NotFound() {
 }
 
 export const metadata: Metadata = {
-  title: "404 | Page Not Found",
-  description: "This page doesn'n exist",
+  title: "404 - Page not found | NoteHub",
+  description: "Sorry, the page you are looking for does not exist.",
   openGraph: {
-    title: "404 | Page Not Found",
-    description: "This page doesn'n exist",
+    title: "404 - Page not found | NoteHub",
+    description: "Sorry, the page you are looking for does not exist.",
     url: baseUrl,
     images: [
       {

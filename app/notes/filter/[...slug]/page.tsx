@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
-import { getNotes } from "@/lib/api";
+import { fetchNotes } from "@/lib/api/notes";
 import NotesClient from "./Notes.client";
 import { QUERY_KEY_NOTES } from "@/constants";
 import {
@@ -48,7 +48,7 @@ async function NotesData({ params }: NoteFilterProps) {
 
   await queryClient.prefetchQuery({
     queryKey: [QUERY_KEY_NOTES, "", 1, tag],
-    queryFn: () => getNotes("", 1, tag),
+    queryFn: () => fetchNotes("", 1, tag),
   });
 
   return (

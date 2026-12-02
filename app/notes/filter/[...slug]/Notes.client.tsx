@@ -9,7 +9,7 @@ import { useDebounce } from "use-debounce";
 import Modal from "@/components/Modal/Modal";
 import { Button } from "antd";
 
-import { getNotes } from "@/lib/api";
+import { fetchNotes } from "@/lib/api/notes";
 import NoteForm from "@/components/NoteForm/NoteForm";
 import { QUERY_KEY_NOTES } from "@/constants";
 
@@ -24,7 +24,7 @@ const App = ({ tag }: NotesClientProps) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const { data, error, isLoading, isSuccess, isError } = useQuery({
-    queryFn: () => getNotes(debouncedSearch, currentPage, tag),
+    queryFn: () => fetchNotes(debouncedSearch, currentPage, tag),
     queryKey: [QUERY_KEY_NOTES, debouncedSearch, currentPage, tag],
     placeholderData: keepPreviousData,
   });
